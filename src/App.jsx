@@ -10,15 +10,20 @@ import Demo from "./components/Demo";
 import Footer from "./components/Footer";
 
 export default class App extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { heroColor: "white" };
+  }
+
   render() {
     return (
       <>
         <a className="skip" href="#main">
           Skip to the page
         </a>
-        <Header />
+        <Header heroColor={this.state.heroColor} />
         <main id="main">
-          <Books />
+          <Books onColor={(heroColor) => this.setState({ heroColor })} />
           <Payment />
           <Approvals />
           <ReportCards />

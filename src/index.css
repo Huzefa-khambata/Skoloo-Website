@@ -162,6 +162,19 @@ a {
 
 /* ---------- hero and the three books ---------- */
 
+.hero-page {
+  overflow-anchor: none; /* Books.jsx keeps the opened book in view */
+  position: relative;
+  isolation: isolate;
+}
+
+/* the colour of the open book, over the whole first part of the page */
+.hero-paint {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
 .hero {
   padding-block: 14px 90px;
   container-type: inline-size;
@@ -359,7 +372,6 @@ a {
 
 .note {
   margin-top: 16px;
-  color: var(--soft);
   font-size: 1rem;
 }
 

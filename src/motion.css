@@ -88,6 +88,24 @@
   }
 }
 
+.anim .hero-paint {
+  animation: flood 0.95s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+@keyframes flood {
+  from {
+    clip-path: circle(0 at var(--from));
+  }
+
+  to {
+    clip-path: circle(150% at var(--from));
+  }
+}
+
+.anim .top {
+  transition: background-color 0.45s 0.2s;
+}
+
 /* the bottom book lands first */
 .anim .book {
   animation: drop 0.9s var(--bounce) backwards;

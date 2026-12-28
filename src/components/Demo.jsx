@@ -39,7 +39,7 @@ export default class Demo extends Component {
   render() {
     const { opened, copied } = this.state;
     return (
-      <section className="band is-coral" id="demo">
+      <section className="band is-coral" data-color="coral" id="demo">
         <div className="wrap demo">
           <div>
             <Heading>See it with your own fees and classes in mind</Heading>

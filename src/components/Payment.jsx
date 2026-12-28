@@ -53,7 +53,12 @@ export default class Payment extends Component {
   render() {
     const { step } = this.state;
     return (
-      <section className="band is-yellow payment-band" data-step={step} ref={this.box}>
+      <section
+        className="band is-yellow payment-band"
+        data-color="yellow"
+        data-step={step}
+        ref={this.box}
+      >
         <div className="wrap payment">
           <div>
             <Heading>From “pay fees” to a printed receipt</Heading>

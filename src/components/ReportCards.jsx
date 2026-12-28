@@ -36,7 +36,7 @@ export default class ReportCards extends Component {
 
   render() {
     return (
-      <section className="band is-green" id="report-cards">
+      <section className="band is-green" data-color="green" id="report-cards">
         <div className="wrap reports">
           <div className="reports-text">
             <Heading>Report cards parents can read</Heading>

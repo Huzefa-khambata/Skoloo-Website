@@ -1,11 +1,49 @@
 import { Component } from "react";
 import Logo from "./Logo";
+import { COLORS } from "../colors";
 import { SITE } from "../site";
 
+/** The bar at the top takes the colour of the part of the page that is under it. */
 export default class Header extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { under: "hero" };
+  }
+
+  componentDidMount() {
+    if (!("IntersectionObserver" in window)) return;
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.find((item) => item.isIntersecting);
+        if (entry) this.setState({ under: entry.target.dataset.color ?? "white" });
+      },
+      { rootMargin: "-40px 0px -100% 0px" }, // a thin line just inside the bar
+    );
+    document.querySelectorAll("main > section").forEach((part) => this.observer.observe(part));
+    this.colorBrowser();
+  }
+
+  componentDidUpdate() {
+    this.colorBrowser();
+  }
+
+  componentWillUnmount() {
+    this.observer?.disconnect();
+  }
+
+  getColor() {
+    const { under } = this.state;
+    return COLORS[under === "hero" ? this.props.heroColor : under];
+  }
+
+  // phones also colour the browser's own bar
+  colorBrowser() {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", this.getColor());
+  }
+
   render() {
     return (
-      <header className="top">
+      <header className="top" style={{ backgroundColor: this.getColor() }}>
         <a className="brand" href="#main">
           <Logo />
           {SITE.name}

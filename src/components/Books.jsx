@@ -1,4 +1,5 @@
-import { Component } from "react";
+import { Component, createRef } from "react";
+import { COLORS } from "../colors";
 import { SITE } from "../site";
 import { Heading } from "./Motion";
 import { canMove } from "../motion";
@@ -8,6 +9,7 @@ const LANDED = 1350; // the last book is on the shelf, in milliseconds
 const BOOKS = [
   {
     id: "office",
+    color: "green",
     title: "Office",
     line: "Fees, students and records",
     points: [
@@ -21,6 +23,7 @@ const BOOKS = [
   },
   {
     id: "teachers",
+    color: "coral",
     title: "Teachers",
     line: "Attendance, marks and leave",
     points: [
@@ -34,6 +37,7 @@ const BOOKS = [
   },
   {
     id: "parents",
+    color: "yellow",
     title: "Parents",
     line: "One login for their child",
     points: [
@@ -53,15 +57,24 @@ const BOOKS = [
 export default class Books extends Component {
   constructor(props) {
     super(props);
-    this.state = { open: canMove ? "" : BOOKS[0].id };
+    const first = canMove ? null : BOOKS[0];
+    this.state = {
+      open: first?.id ?? "",
+      color: first?.color ?? "white",
+      before: "white", // the colour that the new one spreads over
+      from: "50% 50%",
+      turn: 0,
+    };
+    this.box = createRef();
   }
 
   // the books land first, then the top one opens
   componentDidMount() {
+    this.props.onColor(this.state.color);
     if (!canMove) return;
     this.timer = setTimeout(() => {
       // someone already reading further down should not have the page move under them
-      if (window.scrollY < window.innerHeight / 2) this.setState({ open: BOOKS[0].id });
+      if (window.scrollY < window.innerHeight / 2) this.toggle(BOOKS[0].id);
     }, LANDED);
   }
 
@@ -69,10 +82,35 @@ export default class Books extends Component {
     clearTimeout(this.timer);
   }
 
+  /** Opens or closes a book. The page takes its colour, spreading from the book's plus sign. */
   toggle = (id) => {
     clearTimeout(this.timer);
-    this.setState(({ open }) => ({ open: open === id ? "" : id }));
+    const page = this.box.current.getBoundingClientRect();
+    const sign = this.box.current.querySelector(`.is-${id} .book-sign`).getBoundingClientRect();
+    const from = `${sign.left + sign.width / 2 - page.left}px ${sign.top + sign.height / 2 - page.top}px`;
+    const open = this.state.open === id ? "" : id;
+    const color = BOOKS.find((book) => book.id === open)?.color ?? "white";
+    this.setState((state) => ({
+      open,
+      color,
+      before: state.color,
+      from,
+      turn: state.turn + 1,
+    }));
+    this.props.onColor(color);
+    if (open) this.keepInView(open);
   };
+
+  // when a book above closes, the opened one moves up: scroll so its title stays below the bar
+  keepInView(id) {
+    const books = [...this.box.current.querySelectorAll(".book")];
+    const index = BOOKS.findIndex((book) => book.id === id);
+    const closing = books
+      .slice(0, index)
+      .reduce((sum, book) => sum + book.querySelector(".book-inside").offsetHeight, 0);
+    const top = books[index].getBoundingClientRect().top - closing;
+    if (top < 80) window.scrollTo({ top: window.scrollY + top - 96 });
+  }
 
   renderBook(book) {
     const open = this.state.open === book.id;
@@ -123,28 +161,43 @@ export default class Books extends Component {
   }
 
   render() {
+    const { color, before, from, turn } = this.state;
     return (
-      <div className="hero wrap">
-        <div className="hero-text">
-          <Heading as="h1">Your whole school, on one shelf</Heading>
-          <div>
-            <p>
-              {SITE.name} is school software made in {SITE.city}. The office collects fees, teachers
-              mark attendance and enter marks, and parents see it all and pay from their phone.
-            </p>
-            <p className="hero-actions">
-              <a className="button" href="#demo">
-                Book a demo
-              </a>
-              <a className="link" href="#price">
-                From ₹{SITE.pricePerStudent} per student per year
-              </a>
-            </p>
+      <section
+        className="hero-page"
+        data-color="hero"
+        ref={this.box}
+        style={{ backgroundColor: COLORS[before] }}
+      >
+        <div
+          key={turn}
+          className="hero-paint"
+          aria-hidden="true"
+          style={{ backgroundColor: COLORS[color], "--from": from }}
+        />
+        <div className="hero wrap">
+          <div className="hero-text">
+            <Heading as="h1">Your whole school, on one shelf</Heading>
+            <div>
+              <p>
+                {SITE.name} is school software made in {SITE.city}. The office collects fees,
+                teachers mark attendance and enter marks, and parents see it all and pay from their
+                phone.
+              </p>
+              <p className="hero-actions">
+                <a className="button" href="#demo">
+                  Book a demo
+                </a>
+                <a className="link" href="#price">
+                  From ₹{SITE.pricePerStudent} per student per year
+                </a>
+              </p>
+            </div>
           </div>
+          <div className="shelf">{BOOKS.map((book) => this.renderBook(book))}</div>
+          <p className="note">Real screens from {SITE.name}, filled with made-up students.</p>
         </div>
-        <div className="shelf">{BOOKS.map((book) => this.renderBook(book))}</div>
-        <p className="note">Real screens from {SITE.name}, filled with made-up students.</p>
-      </div>
+      </section>
     );
   }
 }
