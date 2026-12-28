@@ -114,6 +114,18 @@ a {
   background: #000;
 }
 
+/* the bar's button is an outline while the main one is on screen */
+.button.is-quiet {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--deep);
+  color: var(--deep);
+}
+
+.button.is-quiet:hover {
+  background: var(--deep);
+  color: #fff;
+}
+
 .link {
   text-underline-offset: 4px;
 }
@@ -210,8 +222,8 @@ a {
 }
 
 .shelf {
-  --edge: 12px;
-  --round: 52px;
+  --edge: 9px;
+  --round: 48px;
 }
 
 .book {
@@ -708,6 +720,49 @@ a {
 
 .foot .brand {
   margin-right: auto;
+}
+
+/* all three books should show in the first view, so the open one takes only the height that is left */
+@media (min-width: 861px) {
+  .book-shots {
+    --tall: clamp(300px, 100svh - 535px, 500px);
+  }
+
+  .book-shots img {
+    width: 100%;
+    height: var(--tall);
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .has-phones .book-shots {
+    height: calc(var(--tall) + 20px);
+  }
+
+  .has-phones img {
+    width: min(270px, 47%);
+    height: 560px;
+  }
+
+  .book-pages:not(.has-phones) {
+    grid-template-columns: minmax(260px, 1fr) 2.4fr;
+  }
+
+  .book-pages {
+    padding-bottom: 28px;
+  }
+
+  .has-phones.book-pages {
+    padding-bottom: 0;
+  }
+
+  .book-pages ul {
+    grid-auto-rows: 1fr;
+    gap: 10px;
+    align-content: stretch;
+    padding-top: 0;
+    font-size: 1.1rem;
+  }
 }
 
 @media (max-width: 860px) {

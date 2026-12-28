@@ -1,5 +1,5 @@
 import { Component, createRef } from "react";
-import { COLORS } from "../colors";
+import { PALE } from "../colors";
 import { SITE } from "../site";
 import { Heading } from "./Motion";
 import { canMove } from "../motion";
@@ -167,13 +167,13 @@ export default class Books extends Component {
         className="hero-page"
         data-color="hero"
         ref={this.box}
-        style={{ backgroundColor: COLORS[before] }}
+        style={{ backgroundColor: PALE[before] }}
       >
         <div
           key={turn}
           className="hero-paint"
           aria-hidden="true"
-          style={{ backgroundColor: COLORS[color], "--from": from }}
+          style={{ backgroundColor: PALE[color], "--from": from }}
         />
         <div className="hero wrap">
           <div className="hero-text">

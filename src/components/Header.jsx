@@ -1,6 +1,6 @@
 import { Component } from "react";
 import Logo from "./Logo";
-import { COLORS } from "../colors";
+import { COLORS, PALE } from "../colors";
 import { SITE } from "../site";
 
 /** The bar at the top takes the colour of the part of the page that is under it. */
@@ -33,7 +33,7 @@ export default class Header extends Component {
 
   getColor() {
     const { under } = this.state;
-    return COLORS[under === "hero" ? this.props.heroColor : under];
+    return under === "hero" ? PALE[this.props.heroColor] : COLORS[under];
   }
 
   // phones also colour the browser's own bar
@@ -54,7 +54,7 @@ export default class Header extends Component {
           <a href="#questions">Questions</a>
           {SITE.loginUrl ? <a href={SITE.loginUrl}>Log in</a> : null}
         </nav>
-        <a className="button" href="#demo">
+        <a className={`button ${this.state.under === "hero" ? "is-quiet" : ""}`} href="#demo">
           Book a demo
         </a>
       </header>
