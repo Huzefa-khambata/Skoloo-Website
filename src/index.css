@@ -7,6 +7,7 @@
   --yellow: #ffd666;
   --soft: #6b5f5b;
   --line: #ded8d5;
+  --wide: 1400px;
   --display: "Baloo 2 Variable", "Baloo 2", sans-serif;
 
   color: var(--deep);
@@ -78,7 +79,7 @@ a {
 }
 
 .wrap {
-  width: min(1180px, 100% - 40px);
+  width: min(var(--wide), 100% - 56px);
   margin-inline: auto;
 }
 
@@ -126,7 +127,7 @@ a {
   display: flex;
   align-items: center;
   gap: 28px;
-  padding: 12px max(20px, (100% - 1180px) / 2);
+  padding: 12px max(28px, (100% - var(--wide)) / 2);
   background: #fff;
 }
 
@@ -162,15 +163,26 @@ a {
 /* ---------- hero and the three books ---------- */
 
 .hero {
-  padding-block: 56px 90px;
+  padding-block: 14px 90px;
+  container-type: inline-size;
+}
+
+/* the heading fills the width on one line; the text and buttons share the line below */
+.hero h1 {
+  font-size: 7.35cqw;
+  white-space: nowrap;
 }
 
 .hero-text {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 56px;
-  align-items: end;
-  margin-bottom: 52px;
+  margin-bottom: 26px;
+}
+
+.hero-text > div {
+  display: flex;
+  gap: 24px 56px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
 }
 
 .hero-text p {
@@ -179,10 +191,9 @@ a {
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex: none;
   gap: 14px 22px;
   align-items: center;
-  margin-top: 20px;
 }
 
 .shelf {
@@ -443,7 +454,7 @@ a {
 }
 
 .approvals h2 {
-  max-width: 17ch;
+  max-width: 30ch;
   margin-bottom: 40px;
 }
 
@@ -461,11 +472,13 @@ a {
 .screen .is-after {
   position: absolute;
   inset: 0;
+  opacity: 0;
 }
 
 .screen-panel {
   position: absolute;
   inset: 0 0 0 auto;
+  box-shadow: 0 0 40px rgb(53 44 42 / 30%);
 }
 
 .screen-panel img {
@@ -690,8 +703,13 @@ a {
     font-size: 18px;
   }
 
+  .wrap {
+    width: calc(100% - 40px);
+  }
+
   .top {
     gap: 14px;
+    padding-inline: 20px;
   }
 
   .top nav {
@@ -703,10 +721,9 @@ a {
   }
 
   .hero {
-    padding-block: 32px 64px;
+    padding-block: 26px 64px;
   }
 
-  .hero-text,
   .book-pages,
   .payment,
   .reports,
@@ -717,8 +734,23 @@ a {
     gap: 28px;
   }
 
+  .hero h1 {
+    font-size: clamp(2.9rem, 14cqw, 5rem);
+    white-space: normal;
+  }
+
   .hero-text {
     margin-bottom: 34px;
+  }
+
+  .hero-text > div {
+    display: block;
+    margin-top: 22px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    margin-top: 20px;
   }
 
   .shelf {
