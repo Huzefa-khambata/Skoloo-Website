@@ -4,7 +4,12 @@ import "@fontsource-variable/baloo-2";
 import "@fontsource/mukta/400.css";
 import "@fontsource/mukta/600.css";
 import "./index.css";
+import "./motion.css";
 import App from "./App.jsx";
+import { canMove } from "./motion";
+
+// motion.css only works under this class, so nothing is hidden when movement is off
+if (canMove) document.documentElement.classList.add("anim");
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

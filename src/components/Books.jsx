@@ -1,5 +1,9 @@
 import { Component } from "react";
 import { SITE } from "../site";
+import { Heading } from "./Motion";
+import { canMove } from "../motion";
+
+const LANDED = 1350; // the last book is on the shelf, in milliseconds
 
 const BOOKS = [
   {
@@ -49,8 +53,26 @@ const BOOKS = [
 export default class Books extends Component {
   constructor(props) {
     super(props);
-    this.state = { open: BOOKS[0].id };
+    this.state = { open: canMove ? "" : BOOKS[0].id };
   }
+
+  // the books land first, then the top one opens
+  componentDidMount() {
+    if (!canMove) return;
+    this.timer = setTimeout(() => {
+      // someone already reading further down should not have the page move under them
+      if (window.scrollY < window.innerHeight / 2) this.setState({ open: BOOKS[0].id });
+    }, LANDED);
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this.timer);
+  }
+
+  toggle = (id) => {
+    clearTimeout(this.timer);
+    this.setState(({ open }) => ({ open: open === id ? "" : id }));
+  };
 
   renderBook(book) {
     const open = this.state.open === book.id;
@@ -62,7 +84,7 @@ export default class Books extends Component {
             type="button"
             aria-expanded={open}
             aria-controls={`book-${book.id}`}
-            onClick={() => this.setState({ open: open ? "" : book.id })}
+            onClick={() => this.toggle(book.id)}
           >
             <span className="book-title">{book.title}</span>
             <span className="book-line">{book.line}</span>
@@ -104,7 +126,7 @@ export default class Books extends Component {
     return (
       <div className="hero wrap">
         <div className="hero-text">
-          <h1>Your whole school, on one shelf</h1>
+          <Heading as="h1">Your whole school, on one shelf</Heading>
           <div>
             <p>
               {SITE.name} is school software made in {SITE.city}. The office collects fees, teachers

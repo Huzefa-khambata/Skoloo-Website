@@ -1,5 +1,6 @@
 import { Component } from "react";
 import { SITE } from "../site";
+import { Heading, Seen } from "./Motion";
 
 const FIELDS = [
   { id: "name", label: "Your name", autoComplete: "name" },
@@ -41,7 +42,7 @@ export default class Demo extends Component {
       <section className="band is-coral" id="demo">
         <div className="wrap demo">
           <div>
-            <h2>See it with your own fees and classes in mind</h2>
+            <Heading>See it with your own fees and classes in mind</Heading>
             <p>
               We show you the office, teacher and parent logins and answer your questions. You don’t
               need to prepare anything.
@@ -61,7 +62,7 @@ export default class Demo extends Component {
               </a>
             ) : null}
           </div>
-          <form onSubmit={this.send}>
+          <Seen as="form" className="slide" at={0.2} onSubmit={this.send}>
             {FIELDS.map(({ id, label, type = "text", ...rest }) => (
               <label key={id}>
                 {label}
@@ -83,7 +84,7 @@ export default class Demo extends Component {
                 ? `Your email app should be open with the message ready. Press send there. If nothing opened, write to ${SITE.email}.`
                 : "This opens your email app with the details filled in."}
             </p>
-          </form>
+          </Seen>
         </div>
       </section>
     );

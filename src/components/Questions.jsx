@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { Heading } from "./Motion";
 
 const QUESTIONS = [
   [
@@ -28,7 +29,7 @@ export default class Questions extends Component {
     return (
       <section className="band questions" id="questions">
         <div className="wrap">
-          <h2>What schools ask first</h2>
+          <Heading>What schools ask first</Heading>
           <div>
             {QUESTIONS.map(([question, answer]) => (
               <details key={question}>

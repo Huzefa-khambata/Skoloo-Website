@@ -1,0 +1,673 @@
+/*
+  All movement. Everything is under .anim, which main.jsx adds only when the visitor's device
+  allows movement. Only transform, opacity and clip-path move, so it stays smooth on phones.
+*/
+.anim {
+  /* falls, bounces twice and never goes through the book below */
+  --bounce: linear(
+    0,
+    0.02,
+    0.08,
+    0.18,
+    0.32,
+    0.5,
+    0.72,
+    1 45%,
+    0.955,
+    0.93 58%,
+    0.955,
+    1 71%,
+    0.985,
+    0.98 80%,
+    1 88%,
+    1
+  );
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+}
+
+.anim main {
+  overflow-x: clip;
+}
+
+/* ---------- headings: words land one by one ---------- */
+
+.anim .words span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-0.7em) rotate(calc(-7deg + var(--i) * 3deg));
+  transform-origin: 0 100%;
+}
+
+.anim .words.is-seen span {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s calc(var(--i) * 70ms),
+    transform 0.9s var(--spring) calc(var(--i) * 70ms);
+}
+
+/* ---------- hero ---------- */
+
+.anim .hero-text > div,
+.anim .note {
+  animation: appear 0.7s var(--out) 0.55s backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* the bottom book lands first */
+.anim .book {
+  animation: drop 0.9s var(--bounce) backwards;
+  transition: transform 0.45s var(--spring);
+}
+
+.anim .is-parents {
+  --from: -4deg;
+  animation-delay: 0.1s;
+}
+
+.anim .book.is-teachers {
+  --from: 5deg;
+  animation-delay: 0.32s;
+}
+
+.anim .is-office {
+  --from: -6deg;
+  animation-delay: 0.54s;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-46vh) rotate(var(--from));
+  }
+
+  12% {
+    opacity: 1;
+  }
+}
+
+/* a closed book slides out a little when you reach for it */
+@media (hover: hover) {
+  .anim .book:not(.is-open):hover {
+    transform: translateX(16px);
+  }
+
+  .anim .book.is-teachers:not(.is-open):hover {
+    transform: translateX(-16px);
+  }
+}
+
+.anim .book:not(.is-open):active {
+  transform: scale(0.985);
+}
+
+.anim .book-inside {
+  transition: grid-template-rows 0.65s var(--out);
+}
+
+/* what is inside comes up out of the book */
+.anim .book-pages li {
+  position: relative;
+  border-top-color: transparent;
+}
+
+.anim .book-pages li::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--deep);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+
+.anim .book-pages :is(li, img) {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.anim .book-shots {
+  perspective: 1400px;
+}
+
+.anim .book-shots img {
+  transform: translateY(90px) rotateX(-24deg);
+  transform-origin: 50% 0;
+}
+
+.anim .has-phones img {
+  transform: translateY(65%) rotate(-7deg);
+  transform-origin: 50% 100%;
+}
+
+.anim .has-phones img + img {
+  transform: translateY(65%) rotate(8deg);
+}
+
+.anim .is-open .book-pages li {
+  opacity: 1;
+  transition: opacity 0.5s 0.3s;
+}
+
+.anim .is-open .book-pages li:nth-child(2) {
+  transition-delay: 0.42s;
+}
+
+.anim .is-open .book-pages li:nth-child(3) {
+  transition-delay: 0.54s;
+}
+
+.anim .is-open li::before {
+  transform: none;
+  transition: transform 0.7s var(--out) 0.25s;
+}
+
+.anim .is-open li:nth-child(2)::before {
+  transition-delay: 0.37s;
+}
+
+.anim .is-open li:nth-child(3)::before {
+  transition-delay: 0.49s;
+}
+
+.anim .is-open .book-shots img {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.25s 0.15s,
+    transform 1s var(--spring) 0.15s;
+}
+
+.anim .is-open .book-shots img + img {
+  transition-delay: 0.3s;
+}
+
+/* ---------- small things ---------- */
+
+.anim .button {
+  transition:
+    border-radius 0.35s var(--out),
+    transform 0.35s var(--spring),
+    background 0.2s;
+}
+
+.anim .button:hover {
+  border-radius: 8px 28px 28px 8px;
+}
+
+.anim .button:active {
+  transform: scale(0.95);
+}
+
+.anim .brand:hover .logo-mark {
+  animation: wobble 0.7s var(--out);
+}
+
+@keyframes wobble {
+  25% {
+    transform: rotate(-11deg) translateY(-3px);
+  }
+
+  55% {
+    transform: rotate(8deg);
+  }
+
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+
+.anim .rise > * {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+.anim .rise.is-seen > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s calc(var(--i) * 90ms),
+    transform 0.9s var(--spring) calc(var(--i) * 90ms);
+}
+
+.anim .slide {
+  opacity: 0;
+  transform: translateX(110px) rotate(4deg);
+}
+
+.anim .slide.is-seen {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s,
+    transform 1.1s var(--spring);
+}
+
+@media (max-width: 860px) {
+  .anim .slide {
+    transform: translateY(80px) rotate(3deg);
+  }
+}
+
+/* the answers open smoothly where the browser can do it */
+.anim .questions details {
+  interpolate-size: allow-keywords;
+}
+
+.anim .questions details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.4s var(--out),
+    content-visibility 0.4s allow-discrete;
+}
+
+.anim .questions details[open]::details-content {
+  height: auto;
+}
+
+/* each coloured band comes in as a book and grows to the full width */
+@supports (animation-timeline: view()) {
+  .anim :is(.is-yellow, .is-green, .is-coral).band {
+    animation: grow-left linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 75vh;
+  }
+
+  .anim .is-green.band {
+    animation-name: grow-right;
+  }
+
+  @keyframes grow-left {
+    from {
+      clip-path: inset(0 7% 0 7% round 120px 20px 20px 120px);
+    }
+
+    to {
+      clip-path: inset(0 0 0 0 round 0);
+    }
+  }
+
+  @keyframes grow-right {
+    from {
+      clip-path: inset(0 7% 0 7% round 20px 120px 120px 20px);
+    }
+
+    to {
+      clip-path: inset(0 0 0 0 round 0);
+    }
+  }
+}
+
+/* ---------- a finger tap ---------- */
+
+.tap {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px;
+  border-radius: 50%;
+  background: rgb(53 44 42 / 38%);
+  opacity: 0;
+}
+
+@keyframes tap {
+  0% {
+    opacity: 0;
+    transform: scale(2);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+/* ---------- payment: stays on screen while its four steps play ---------- */
+
+@media (min-height: 560px) {
+  .anim .payment-band {
+    height: 420vh;
+    height: 420svh;
+    padding: 0;
+  }
+
+  .anim .payment {
+    position: sticky;
+    top: 70px;
+    height: calc(100vh - 70px);
+    height: calc(100svh - 70px);
+  }
+
+  .anim .payment li > * {
+    transition: opacity 0.4s;
+  }
+
+  .anim .payment li:not(.is-now, .is-past) > * {
+    opacity: 0.4;
+  }
+
+  .anim .payment li::before {
+    transform-origin: 30% 60%;
+    transition:
+      opacity 0.4s,
+      transform 0.7s var(--spring);
+  }
+
+  .anim .payment li:not(.is-now, .is-past)::before {
+    opacity: 0.4;
+  }
+
+  .anim .payment .is-now::before {
+    transform: scale(1.35);
+  }
+
+  .anim .scene {
+    display: grid;
+    place-items: center;
+    height: min(620px, 78vh);
+    height: min(620px, 78svh);
+    container-type: size;
+  }
+
+  .anim .scene > * {
+    grid-area: 1 / 1;
+  }
+
+  /* as large as fits: the receipt is 1100 by 1142 */
+  .anim .receipt {
+    width: min(100cqw, 94cqh);
+    transform: translateY(35%) scale(0.45);
+    opacity: 0;
+    transition:
+      transform 1.1s var(--spring),
+      opacity 0.2s;
+  }
+
+  .anim .scene-phone {
+    display: block;
+    position: relative;
+    z-index: 1;
+    height: 92cqh;
+    aspect-ratio: 640 / 1385;
+    border: 9px solid var(--deep);
+    border-radius: 34px;
+    background: var(--deep);
+    transition:
+      transform 1s var(--out),
+      opacity 0.4s;
+  }
+
+  .anim .scene-phone img {
+    width: 100%;
+    height: 100%;
+    border-radius: 25px;
+    object-fit: cover;
+  }
+
+  .anim .scene-phone .tap {
+    top: 53.5%;
+    left: 33.5%;
+  }
+
+  .anim [data-step="1"] .scene-phone {
+    transform: rotate(-3deg);
+  }
+
+  .anim [data-step="2"] .scene-phone {
+    transform: scale(1.05);
+  }
+
+  .anim [data-step="2"] .tap {
+    animation: tap 1.1s 0.35s 2;
+  }
+
+  /* the receipt comes up out of the phone and is stamped */
+  .anim [data-step="3"] .scene-phone {
+    transform: translateY(64%) scale(0.92);
+  }
+
+  .anim [data-step="3"] .receipt {
+    opacity: 1;
+    transform: translateY(-7%) scale(0.86) rotate(-1.5deg);
+  }
+
+  .anim [data-step="4"] .scene-phone {
+    opacity: 0;
+    transform: translateY(130%);
+  }
+
+  .anim [data-step="4"] .receipt {
+    opacity: 1;
+    transform: rotate(1.6deg);
+  }
+
+  .anim .stamp {
+    opacity: 0;
+    transform: rotate(16deg) scale(3.4);
+  }
+
+  .anim :is([data-step="3"], [data-step="4"]) .stamp {
+    opacity: 1;
+    transform: rotate(-7deg);
+    transition:
+      opacity 0.12s 0.75s,
+      transform 0.3s cubic-bezier(0.6, 0, 0.9, 0.4) 0.75s;
+  }
+
+  .anim [data-step="3"] .receipt > img {
+    animation: thud 0.3s 1.04s;
+  }
+
+  @keyframes thud {
+    30% {
+      transform: translate(-3px, 4px) rotate(-0.6deg);
+    }
+
+    65% {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+/* on a phone: heading, the scene, and one step at a time under it */
+@media (min-height: 560px) and (max-width: 860px) {
+  .anim .payment {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-block: 22px 18px;
+  }
+
+  .anim .payment > div:first-child {
+    display: contents;
+  }
+
+  .anim .payment h2 {
+    font-size: 1.95rem;
+  }
+
+  .anim .scene {
+    flex: 1;
+    order: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    clip-path: inset(-120px -60px 0); /* the phone slides away behind the text */
+  }
+
+  .anim .payment ol {
+    order: 2;
+    gap: 0;
+    margin: 0;
+  }
+
+  .anim .payment li {
+    grid-area: 1 / 1;
+    min-height: 124px;
+    padding-left: 48px;
+    transition:
+      opacity 0.3s,
+      transform 0.5s var(--out);
+  }
+
+  .anim .payment li:not(.is-now) {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  .anim .payment .is-past:not(.is-now) {
+    transform: translateY(-26px);
+  }
+
+  .anim .scene-phone {
+    border-width: 6px;
+    border-radius: 24px;
+  }
+
+  .anim .scene-phone img {
+    border-radius: 18px;
+  }
+}
+
+/* ---------- approvals ---------- */
+
+.anim .screen .is-after {
+  opacity: 0;
+}
+
+.anim .screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(15 23 42 / 42%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.anim .screen-panel {
+  z-index: 1;
+  transform: translateX(101%);
+  transition: transform 0.6s var(--out);
+}
+
+.anim .screen > .tap {
+  top: 25.3%;
+  left: 12%;
+}
+
+.anim .screen-panel .tap {
+  top: 95.8%;
+  left: 89%;
+}
+
+.anim [data-now="tap-row"] > .tap,
+.anim [data-now="tap-approve"] .screen-panel .tap {
+  animation: tap 0.8s both;
+}
+
+.anim :is([data-now="open"], [data-now="tap-approve"]) .screen-panel {
+  transform: none;
+}
+
+.anim :is([data-now="open"], [data-now="tap-approve"]).screen::after {
+  opacity: 1;
+}
+
+.anim [data-now="done"] .is-after {
+  opacity: 1;
+  transition: opacity 0.3s 0.45s;
+}
+
+/* on a phone the list moves across to show that the status changed */
+@media (max-width: 860px) {
+  .anim .screen > img {
+    transition:
+      object-position 0.9s var(--out) 0.35s,
+      opacity 0.3s 0.45s;
+  }
+
+  .anim [data-now="done"] > img {
+    object-position: right top;
+  }
+
+  .anim .screen > .tap {
+    left: 26%;
+  }
+}
+
+/* ---------- report cards ---------- */
+
+.anim .reports-cards {
+  perspective: 1500px;
+}
+
+.anim .reports-cards button {
+  --x: 0;
+  --y: 0;
+
+  transform: translate(32%, 6%) rotate(-3deg) scale(0.9);
+  opacity: 0;
+}
+
+.anim .reports-cards button + button {
+  transform: translate(-32%, 2%) rotate(5deg) scale(0.9);
+}
+
+.anim .reports-cards.is-seen button {
+  opacity: 1;
+  transform: scale(0.95) rotateX(calc(var(--y) * -7deg)) rotateY(calc(var(--x) * 9deg));
+  transition:
+    transform 0.9s var(--spring),
+    opacity 0.3s;
+}
+
+.anim .reports-cards.is-seen .is-front {
+  transform: rotateX(calc(var(--y) * -7deg)) rotateY(calc(var(--x) * 9deg));
+}

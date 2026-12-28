@@ -404,9 +404,42 @@ a {
   font: 700 2.5rem/1 var(--display);
 }
 
-.payment .paper {
+/* the receipt is what stays; the phone is only used by the animation */
+.scene {
+  position: relative;
+}
+
+.scene-phone {
+  display: none;
+}
+
+.receipt {
+  position: relative;
   padding: 14px;
+  container-type: inline-size;
   transform: rotate(1.6deg);
+}
+
+.stamp {
+  position: absolute;
+  top: 21%;
+  right: 6.5%;
+  padding: 0.5cqw 2.4cqw 0.7cqw;
+  border: 0.5cqw double #2f7d58;
+  border-radius: 1.2cqw;
+  color: #2f7d58;
+  font:
+    400 1.9cqw/1.3 "Segoe UI",
+    system-ui,
+    sans-serif;
+  text-align: center;
+  transform: rotate(-7deg);
+}
+
+.stamp b {
+  display: block;
+  font-size: 4cqw;
+  line-height: 1.1;
 }
 
 .approvals h2 {
@@ -419,8 +452,26 @@ a {
 }
 
 .screen {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
+}
+
+.screen .is-after {
+  position: absolute;
+  inset: 0;
+}
+
+.screen-panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+}
+
+.screen-panel img {
+  width: auto;
+  max-width: none;
+  height: 100%;
 }
 
 .approvals dl {
@@ -458,14 +509,20 @@ a {
 
 .reports-cards {
   position: relative;
+  isolation: isolate;
   padding-bottom: 60px;
 }
 
-.reports-cards .paper {
+.reports-cards button {
+  position: relative;
+  display: block;
   width: 62%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
 }
 
-.reports-cards .paper + .paper {
+.reports-cards button + button {
   position: absolute;
   top: 60px;
   right: 0;
@@ -704,16 +761,15 @@ a {
   /* show a readable part of the wide screens instead of all of it, tiny */
   .is-office .book-shots img,
   .is-teachers .book-shots img,
-  .screen {
+  .screen > img {
     width: 100%;
     height: 270px;
     object-fit: cover;
     object-position: left top;
   }
 
-  .screen {
+  .screen > img {
     height: 380px;
-    object-position: right top;
   }
 
   .has-phones .book-shots {
@@ -761,4 +817,8 @@ a {
   *::after {
     transition: none !important;
   }
+}
+
+.reports-cards .is-front {
+  z-index: 1;
 }
