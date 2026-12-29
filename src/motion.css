@@ -611,7 +611,86 @@
   }
 }
 
-/* ---------- approvals ---------- */
+/* ---------- approvals: stays on screen while one request is approved ---------- */
+
+@media (min-height: 560px) {
+  .anim .approvals-track {
+    height: 340vh;
+    height: 340svh;
+  }
+
+  .anim .approvals-pin {
+    position: sticky;
+    top: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    height: calc(100vh - 70px);
+    height: calc(100svh - 70px);
+    padding-block: 20px;
+  }
+
+  .anim .approvals-pin h2 {
+    margin: 0;
+  }
+
+  .anim .screen-room {
+    flex: 0 1 calc(100vw * 844 / 1500);
+    min-height: 0;
+    container-type: size;
+  }
+
+  /* as large as fits: the screenshot is 1500 by 844, on a phone 860 by 1040 */
+  .anim .screen {
+    width: min(100cqw, 100cqh * 1500 / 844);
+  }
+}
+
+/* on a computer the heading takes one line, and the four points stay beside the screen */
+@media (min-height: 560px) and (min-width: 1000px) {
+  .anim .approvals {
+    --head: min(3.5vw, 3.4rem);
+
+    grid-template-columns:
+      minmax(0, calc((100vh - 134px - var(--head) * 1.02) * 1500 / 844))
+      minmax(250px, 1fr);
+    column-gap: 40px;
+  }
+
+  .anim .approvals-pin {
+    justify-content: flex-start;
+  }
+
+  .anim .approvals-pin h2 {
+    max-width: none;
+    font-size: var(--head);
+    white-space: nowrap;
+  }
+
+  .anim .screen-room {
+    flex: 1;
+  }
+
+  .anim .approvals dl {
+    position: sticky;
+    top: calc(70px + 20px + var(--head) * 1.02 + 24px);
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-self: start;
+    margin: calc(20px + var(--head) * 1.02 + 24px) 0 20px;
+  }
+}
+
+@media (min-height: 560px) and (max-width: 600px) {
+  .anim .screen-room {
+    flex-basis: calc(100vw * 1040 / 860);
+  }
+
+  .anim .screen {
+    width: min(100cqw, 100cqh * 860 / 1040);
+  }
+}
 
 .anim .screen .is-after {
   opacity: 0;

@@ -18,3 +18,31 @@ export const onSeen = (element, run, threshold = 0.35) => {
   observer.observe(element);
   return () => observer.disconnect();
 };
+
+/**
+ * Calls run(part) while the page scrolls, up and down. Part goes from 0 to 1 while the element
+ * stays pinned, or while it crosses the screen when it is not taller than the screen.
+ */
+export const onScrollPart = (element, run) => {
+  if (!canMove) return () => {};
+  let frame;
+  const measure = () => {
+    const { top, height } = element.getBoundingClientRect();
+    const travel = height - window.innerHeight;
+    const part =
+      travel > 0 ? -top / travel : (window.innerHeight - top) / (window.innerHeight + height);
+    run(Math.min(Math.max(part, 0), 1));
+  };
+  const follow = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(measure);
+  };
+  window.addEventListener("scroll", follow, { passive: true });
+  window.addEventListener("resize", follow);
+  follow();
+  return () => {
+    window.removeEventListener("scroll", follow);
+    window.removeEventListener("resize", follow);
+    cancelAnimationFrame(frame);
+  };
+};

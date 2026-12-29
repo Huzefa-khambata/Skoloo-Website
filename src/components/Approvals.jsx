@@ -1,7 +1,7 @@
 import { Component, createRef } from "react";
 import { Heading, Seen } from "./Motion";
 import Screen from "./Screen";
-import { canMove, onSeen } from "../motion";
+import { canMove, onScrollPart } from "../motion";
 
 const REQUESTS = [
   ["Fee discounts", "The balance changes only after a yes."],
@@ -12,54 +12,72 @@ const REQUESTS = [
 
 const PHONE = [860, 1040];
 
-// what happens on the screen, and after how many milliseconds
+// what is on the screen, and from which part of the scroll
 const SCRIPT = [
-  ["tap-row", 700],
-  ["open", 1300],
-  ["tap-approve", 3300],
-  ["done", 4000],
+  ["list", 0],
+  ["tap-row", 0.12],
+  ["open", 0.26],
+  ["tap-approve", 0.56],
+  ["done", 0.72],
 ];
 
-/** Plays one approval from start to end, once, on the real screens. */
+// going back up, nobody taps: the screen only goes back to how it was
+const BACK = { "tap-row": "list", "tap-approve": "open" };
+
+/** The section stays still while you scroll, and the scroll plays one approval, down and up. */
 export default class Approvals extends Component {
   constructor(props) {
     super(props);
     this.state = { now: canMove ? "list" : "open" };
-    this.screen = createRef();
-    this.timers = [];
+    this.box = createRef();
+    this.part = 0;
   }
 
   componentDidMount() {
-    this.stop = onSeen(this.screen.current, this.play, 0.6);
+    this.stop = onScrollPart(this.box.current, this.follow);
   }
 
   componentWillUnmount() {
     this.stop();
-    this.timers.forEach(clearTimeout);
   }
 
-  play = () => {
-    this.timers = SCRIPT.map(([now, after]) => setTimeout(() => this.setState({ now }), after));
+  follow = (part) => {
+    if (part === this.part) return;
+    const goingUp = part < this.part;
+    this.part = part;
+    const [step] = SCRIPT.findLast(([, from]) => part >= from);
+    const now = (goingUp && BACK[step]) || step;
+    if (now !== this.state.now) this.setState({ now });
   };
 
   render() {
     return (
       <section className="band">
         <div className="wrap approvals">
-          <Heading>Nothing important happens without the head’s yes</Heading>
-          <div
-            className="screen"
-            data-now={this.state.now}
-            ref={this.screen}
-            role="img"
-            aria-label="Approvals page: the head opens a ₹3,000 fee discount and approves it"
-          >
-            <Screen name="approvals-before" size={[1500, 844]} phone={PHONE} />
-            <Screen className="is-after" name="approvals-after" size={[1500, 844]} phone={PHONE} />
-            <i className="tap" />
-            <div className="screen-panel">
-              <Screen name="approvals-panel" size={[900, 1080]} phone={PHONE} />
-              <i className="tap" />
+          <div className="approvals-track" ref={this.box}>
+            <div className="approvals-pin">
+              <Heading>Nothing important happens without the head’s yes</Heading>
+              <div className="screen-room">
+                <div
+                  className="screen"
+                  data-now={this.state.now}
+                  role="img"
+                  aria-label="Approvals page: the head opens a ₹3,000 fee discount and approves it"
+                >
+                  <Screen name="approvals-before" size={[1500, 844]} phone={PHONE} />
+                  <Screen
+                    className="is-after"
+                    name="approvals-after"
+                    size={[1500, 844]}
+                    phone={PHONE}
+                  />
+                  <i className="tap" />
+                  <div className="screen-panel">
+                    <Screen name="approvals-panel" size={[900, 1080]} phone={PHONE} />
+                    <i className="tap" />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <Seen as="dl" className="rise">

@@ -1,6 +1,6 @@
 import { Component, createRef } from "react";
 import { Heading } from "./Motion";
-import { canMove } from "../motion";
+import { canMove, onScrollPart } from "../motion";
 
 const STEPS = [
   ["The parent opens Fees", "They see what the school charged, what is paid and what is left."],
@@ -27,27 +27,16 @@ export default class Payment extends Component {
   }
 
   componentDidMount() {
-    if (!canMove) return;
-    window.addEventListener("scroll", this.follow, { passive: true });
-    window.addEventListener("resize", this.follow);
-    this.follow();
+    this.stop = onScrollPart(this.box.current, this.follow);
   }
 
   componentWillUnmount() {
-    window.removeEventListener("scroll", this.follow);
-    window.removeEventListener("resize", this.follow);
-    cancelAnimationFrame(this.frame);
+    this.stop();
   }
 
-  follow = () => {
-    cancelAnimationFrame(this.frame);
-    this.frame = requestAnimationFrame(() => {
-      const { top, height } = this.box.current.getBoundingClientRect();
-      const travel = height - window.innerHeight;
-      const part = travel > 0 ? -top / travel : 0;
-      const step = Math.min(Math.max(Math.floor(part * STEPS.length) + 1, 1), STEPS.length);
-      if (step !== this.state.step) this.setState({ step });
-    });
+  follow = (part) => {
+    const step = Math.min(Math.floor(part * STEPS.length) + 1, STEPS.length);
+    if (step !== this.state.step) this.setState({ step });
   };
 
   render() {
