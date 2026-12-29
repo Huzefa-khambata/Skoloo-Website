@@ -1,6 +1,7 @@
 import { Component, createRef } from "react";
 import { PALE } from "../colors";
 import { SITE } from "../site";
+import Screen from "./Screen";
 import WhatsApp from "./WhatsApp";
 import { Heading } from "./Motion";
 import { canMove } from "../motion";
@@ -20,6 +21,7 @@ const BOOKS = [
     ],
     image: "fees",
     size: [1600, 844],
+    phone: [818, 1212],
     alt: "Fee page listing each student with the amount paid, the balance and the due date",
   },
   {
@@ -34,6 +36,7 @@ const BOOKS = [
     ],
     image: "attendance",
     size: [1500, 891],
+    phone: [860, 1130],
     alt: "Attendance page for Class 5 A with present, absent and leave for each student",
   },
   {
@@ -139,12 +142,16 @@ export default class Books extends Component {
                 ))}
               </ul>
               <div className="book-shots">
-                <img
-                  src={`/images/${book.image}.webp`}
-                  width={width}
-                  height={height}
-                  alt={book.alt}
-                />
+                {book.phone ? (
+                  <Screen name={book.image} size={book.size} phone={book.phone} alt={book.alt} />
+                ) : (
+                  <img
+                    src={`/images/${book.image}.webp`}
+                    width={width}
+                    height={height}
+                    alt={book.alt}
+                  />
+                )}
                 {book.second ? (
                   <img
                     src={`/images/${book.second}.webp`}

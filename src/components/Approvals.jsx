@@ -1,5 +1,6 @@
 import { Component, createRef } from "react";
 import { Heading, Seen } from "./Motion";
+import Screen from "./Screen";
 import { canMove, onSeen } from "../motion";
 
 const REQUESTS = [
@@ -8,6 +9,8 @@ const REQUESTS = [
   ["Teacher leave", "With the dates, the reason and who asked."],
   ["Transfer certificates", "Printed with a number once approved."],
 ];
+
+const PHONE = [860, 1040];
 
 // what happens on the screen, and after how many milliseconds
 const SCRIPT = [
@@ -51,17 +54,11 @@ export default class Approvals extends Component {
             role="img"
             aria-label="Approvals page: the head opens a ₹3,000 fee discount and approves it"
           >
-            <img src="/images/approvals-before.webp" width="1500" height="844" alt="" />
-            <img
-              className="is-after"
-              src="/images/approvals-after.webp"
-              width="1500"
-              height="844"
-              alt=""
-            />
+            <Screen name="approvals-before" size={[1500, 844]} phone={PHONE} />
+            <Screen className="is-after" name="approvals-after" size={[1500, 844]} phone={PHONE} />
             <i className="tap" />
             <div className="screen-panel">
-              <img src="/images/approvals-panel.webp" width="900" height="1080" alt="" />
+              <Screen name="approvals-panel" size={[900, 1080]} phone={PHONE} />
               <i className="tap" />
             </div>
           </div>

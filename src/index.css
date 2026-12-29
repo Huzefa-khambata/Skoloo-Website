@@ -493,6 +493,10 @@ a {
   border-radius: 10px;
 }
 
+.screen picture {
+  display: contents;
+}
+
 .screen .is-after {
   position: absolute;
   inset: 0;
@@ -840,28 +844,14 @@ a {
     gap: 12px;
   }
 
-  /* show a readable part of the wide screens instead of all of it, tiny */
-  .is-office .book-shots img,
-  .is-teachers .book-shots img,
-  .screen > img {
-    width: 100%;
-    height: 270px;
-    object-fit: cover;
-    object-position: left top;
-  }
-
-  .screen > img {
-    height: 380px;
-  }
-
   .has-phones .book-shots {
     gap: 14px;
     height: auto;
+    align-items: flex-start;
   }
 
   .has-phones img {
     height: auto;
-    aspect-ratio: 640 / 1330;
     border-width: 5px;
     border-radius: 20px;
   }
@@ -902,4 +892,15 @@ a {
 
 .reports-cards .is-front {
   z-index: 1;
+}
+
+/* phones get their own screenshots: see Screen.jsx */
+@media (max-width: 600px) {
+  .screen-panel {
+    left: 0;
+  }
+
+  .screen-panel img {
+    width: 100%;
+  }
 }
