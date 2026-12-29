@@ -2,6 +2,7 @@ import { Component } from "react";
 import Logo from "./Logo";
 import { COLORS, PALE } from "../colors";
 import { SITE } from "../site";
+import WhatsApp from "./WhatsApp";
 
 /** The bar at the top takes the colour of the part of the page that is under it. */
 export default class Header extends Component {
@@ -54,9 +55,9 @@ export default class Header extends Component {
           <a href="#questions">Questions</a>
           {SITE.loginUrl ? <a href={SITE.loginUrl}>Log in</a> : null}
         </nav>
-        <a className={`button ${this.state.under === "hero" ? "is-quiet" : ""}`} href="#demo">
+        <WhatsApp className={`button ${this.state.under === "hero" ? "is-quiet" : ""}`}>
           Book a demo
-        </a>
+        </WhatsApp>
       </header>
     );
   }

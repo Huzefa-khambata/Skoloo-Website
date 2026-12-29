@@ -1,9 +1,14 @@
 import { Component, createRef } from "react";
 import { SITE } from "../site";
+import WhatsApp from "./WhatsApp";
 import { Heading } from "./Motion";
 import { onSeen } from "../motion";
 
-const rupees = (amount) => `₹${amount.toLocaleString("en-IN")}`;
+const INCLUDED = [
+  "Logins for the office, the head, teachers and parents",
+  "Online fee payment, with receipts by email",
+  "Your school’s own database and web address",
+];
 
 export default class Pricing extends Component {
   constructor(props) {
@@ -27,7 +32,7 @@ export default class Pricing extends Component {
     const step = (now) => {
       const part = Math.min((now - start) / 1400, 1);
       const eased = 1 - (1 - part) ** 4;
-      this.setState({ students: Math.round((100 + 400 * eased) / 5) * 5 });
+      this.setState({ students: Math.round((100 + 400 * eased) / 10) * 10 });
       if (part < 1) this.frame = requestAnimationFrame(step);
     };
     this.frame = requestAnimationFrame(step);
@@ -45,31 +50,34 @@ export default class Pricing extends Component {
       <section className="band" id="price">
         <div className="wrap pricing">
           <div>
-            <Heading>{`From ${rupees(SITE.pricePerStudent)} per student per year`}</Heading>
-            <p>
-              The final price depends on how many students you have and which parts your school will
-              use. Setup is quoted separately, and you see the full amount before you decide.
-            </p>
+            <Heading>One price for each student, once a year</Heading>
+            <ul>
+              {INCLUDED.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p>Setup and GST are shown separately, so you see the full amount before you decide.</p>
           </div>
           <div className="sum" ref={this.box}>
-            <label htmlFor="students">
-              Students in your school{" "}
-              <output htmlFor="students" aria-live="off">
-                {students.toLocaleString("en-IN")}
-              </output>
-            </label>
+            <label htmlFor="students">How many students do you have?</label>
+            <output htmlFor="students" aria-live="off">
+              {students.toLocaleString("en-IN")}
+            </output>
             <input
               id="students"
               type="range"
               min="100"
               max="3000"
-              step="5"
+              step="10"
               value={students}
               onChange={this.pick}
             />
-            <p>
-              Starts at <strong>{rupees(students * SITE.pricePerStudent)}</strong> a year
-            </p>
+            <WhatsApp
+              message={`Hello, I would like a price for ${SITE.name}. My school has about ${students.toLocaleString("en-IN")} students.`}
+            >
+              Get my price on WhatsApp
+            </WhatsApp>
+            <p>We reply within one working day.</p>
           </div>
         </div>
       </section>

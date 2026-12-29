@@ -1,6 +1,7 @@
 import { Component, createRef } from "react";
 import { PALE } from "../colors";
 import { SITE } from "../site";
+import WhatsApp from "./WhatsApp";
 import { Heading } from "./Motion";
 import { canMove } from "../motion";
 
@@ -185,11 +186,9 @@ export default class Books extends Component {
                 phone.
               </p>
               <p className="hero-actions">
-                <a className="button" href="#demo">
-                  Book a demo
-                </a>
+                <WhatsApp>Book a demo</WhatsApp>
                 <a className="link" href="#price">
-                  From ₹{SITE.pricePerStudent} per student per year
+                  Get a price for your school
                 </a>
               </p>
             </div>

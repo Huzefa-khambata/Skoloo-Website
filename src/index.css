@@ -585,28 +585,42 @@ a {
 }
 
 .sum label {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
+  display: block;
   font-weight: 600;
 }
 
 .sum output {
+  display: block;
+  margin-top: 6px;
+  font: 700 clamp(3rem, 6vw, 4.6rem) / 1 var(--display);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 .sum input {
   width: 100%;
   height: 32px;
-  margin: 10px 0 14px;
+  margin: 4px 0 18px;
   accent-color: var(--deep);
 }
 
-.sum strong {
-  display: block;
-  font: 700 clamp(2.2rem, 4.4vw, 3.2rem) / 1.1 var(--display);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+.sum p {
+  margin-top: 12px;
+  color: var(--soft);
+}
+
+.pricing ul {
+  margin: 26px 0 22px;
+  list-style: none;
+}
+
+.pricing li {
+  padding: 11px 0 8px;
+  border-top: 1px solid var(--ink);
+}
+
+.pricing li:last-child {
+  border-bottom: 1px solid var(--ink);
 }
 
 .questions {
@@ -643,71 +657,40 @@ a {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 72px;
-  align-items: start;
+  align-items: center;
 }
 
 .demo h2 {
   margin-bottom: 20px;
 }
 
-.demo-mail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  align-items: center;
-  margin: 24px 0;
-  font-size: 1.3rem;
-  font-weight: 600;
+.demo .demo-mail {
+  margin-top: 20px;
 }
 
-.demo-mail button {
-  padding: 5px 14px 3px;
-  border: 2px solid var(--deep);
-  border-radius: 8px;
-  background: none;
-  color: inherit;
-  font:
-    600 1rem/1.4 "Mukta",
-    sans-serif;
-  cursor: pointer;
-}
-
-.demo form {
+.chat {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 18px;
-  padding: 30px;
+  justify-items: start;
+  padding: 32px;
   border-radius: 14px;
   background: #fff;
 }
 
-.demo label {
-  font-weight: 600;
-}
-
-.demo input {
-  display: block;
-  width: 100%;
-  height: 48px;
-  margin-top: 4px;
-  padding: 4px 12px 0;
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  background: #fff;
-  color: inherit;
-  font:
-    400 1.05rem "Mukta",
-    sans-serif;
-}
-
-.demo form .button {
-  justify-self: start;
-}
-
-.demo form p {
-  grid-column: 1 / -1;
+.chat-label,
+.chat-number {
   color: var(--soft);
-  font-size: 1rem;
+}
+
+.chat-message {
+  position: relative;
+  justify-self: end;
+  max-width: 88%;
+  padding: 16px 22px 13px;
+  border-radius: 20px 20px 4px 20px;
+  background: #dcf0e6;
+  font-size: 1.25rem;
+  line-height: 1.4;
 }
 
 .foot {
@@ -900,8 +883,7 @@ a {
 }
 
 @media (max-width: 480px) {
-  .demo form {
-    grid-template-columns: 1fr;
+  .chat {
     padding: 22px;
   }
 }

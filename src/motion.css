@@ -305,6 +305,21 @@
   }
 }
 
+/* the message is "sent" after its card has arrived */
+.anim .chat-message {
+  opacity: 0;
+  transform: translateY(24px) scale(0.6);
+  transform-origin: 100% 100%;
+}
+
+.anim .is-seen .chat-message {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.2s 0.6s,
+    transform 0.8s var(--spring) 0.6s;
+}
+
 /* the answers open smoothly where the browser can do it */
 .anim .questions details {
   interpolate-size: allow-keywords;
