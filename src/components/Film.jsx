@@ -45,7 +45,7 @@ export default class Film extends Component {
             <video
               key={film}
               className={`is-${film}`}
-              src={`/film/${film}.mp4`}
+              src={`/film/school-day-${film}.mp4`}
               controls
               autoPlay
               playsInline
