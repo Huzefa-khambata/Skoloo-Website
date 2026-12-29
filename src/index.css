@@ -698,15 +698,132 @@ a {
 }
 
 .foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  align-items: center;
-  padding-block: 34px;
+  padding-block: 64px 26px;
+  background: var(--deep);
+  color: #fff;
 }
 
-.foot .brand {
-  margin-right: auto;
+.foot :focus-visible {
+  outline-color: #fff;
+}
+
+.foot-main {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1.3fr 1fr;
+  gap: 40px;
+}
+
+.foot-about p {
+  max-width: 26ch;
+  margin-top: 16px;
+}
+
+.foot h2 {
+  margin-bottom: 12px;
+  font-size: 1.35rem;
+  letter-spacing: 0;
+}
+
+.foot ul {
+  list-style: none;
+}
+
+.foot li a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+.foot a {
+  text-decoration: none;
+}
+
+.foot a:hover,
+.foot-end a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  justify-content: space-between;
+  margin-top: 52px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 30%);
+}
+
+/* ---------- privacy and terms ---------- */
+
+.legal-top {
+  padding-block: clamp(36px, 6vw, 76px);
+}
+
+.legal-top p {
+  margin-top: 14px;
+  font-size: 1.2rem;
+}
+
+.legal-top .legal-date {
+  font-size: 1rem;
+}
+
+.legal {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+  padding-block: 60px 100px;
+}
+
+.legal nav {
+  position: sticky;
+  top: 96px;
+}
+
+.legal nav ol {
+  list-style: none;
+}
+
+.legal nav li {
+  border-top: 1px solid var(--line);
+}
+
+.legal nav a {
+  display: block;
+  padding: 8px 0 6px;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.legal nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal section + section {
+  margin-top: 44px;
+}
+
+.legal h2 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  line-height: 1.15;
+}
+
+.legal p + p,
+.legal ul {
+  margin-top: 12px;
+}
+
+.legal div ul {
+  max-width: 62ch;
+  padding-left: 1.2em;
+}
+
+.legal div li + li {
+  margin-top: 6px;
 }
 
 /* all three books should show in the first view, so the open one takes only the height that is left */
@@ -858,6 +975,30 @@ a {
 
   .has-phones img + img {
     margin-top: 26px;
+  }
+
+  .foot-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
+  }
+
+  .foot-about {
+    grid-column: 1 / -1;
+  }
+
+  .foot li a {
+    padding-block: 7px;
+    overflow-wrap: anywhere;
+  }
+
+  .legal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-block: 32px 64px;
+  }
+
+  .legal nav {
+    position: static;
   }
 
   .approvals dl {

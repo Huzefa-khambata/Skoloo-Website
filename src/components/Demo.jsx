@@ -1,9 +1,7 @@
 import { Component } from "react";
-import { SITE } from "../site";
+import { PHONE, SITE } from "../site";
 import { Heading, Seen } from "./Motion";
 import WhatsApp, { DEMO_MESSAGE } from "./WhatsApp";
-
-const [, PHONE] = SITE.whatsapp.match(/^91(\d{10})$/) ?? [];
 
 /** Shows the message that WhatsApp will open with. Nothing is stored here. */
 export default class Demo extends Component {
@@ -25,11 +23,7 @@ export default class Demo extends Component {
             <p className="chat-label">Your message is ready to send</p>
             <p className="chat-message">{DEMO_MESSAGE}</p>
             <WhatsApp>Message us on WhatsApp</WhatsApp>
-            {PHONE ? (
-              <p className="chat-number">
-                Or save our number: +91 {PHONE.slice(0, 5)} {PHONE.slice(5)}
-              </p>
-            ) : null}
+            <p className="chat-number">Or save our number: {PHONE}</p>
           </Seen>
         </div>
       </section>

@@ -45,14 +45,14 @@ export default class Header extends Component {
   render() {
     return (
       <header className="top" style={{ backgroundColor: this.getColor() }}>
-        <a className="brand" href="#main">
+        <a className="brand" href="/">
           <Logo />
           {SITE.name}
         </a>
         <nav aria-label="Main">
-          <a href="#report-cards">Report cards</a>
-          <a href="#price">Price</a>
-          <a href="#questions">Questions</a>
+          <a href="/#report-cards">Report cards</a>
+          <a href="/#price">Price</a>
+          <a href="/#questions">Questions</a>
           {SITE.loginUrl ? <a href={SITE.loginUrl}>Log in</a> : null}
         </nav>
         <WhatsApp className={`button ${this.state.under === "hero" ? "is-quiet" : ""}`}>

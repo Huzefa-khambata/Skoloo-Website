@@ -15,6 +15,12 @@ export default class App extends Component {
     this.state = { heroColor: "white" };
   }
 
+  // a link from another page, like /#price, arrives before that part exists
+  componentDidMount() {
+    const { hash } = window.location;
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }
+
   render() {
     return (
       <>
