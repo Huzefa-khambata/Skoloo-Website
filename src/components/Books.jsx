@@ -1,6 +1,7 @@
 import { Component, createRef } from "react";
 import { PALE } from "../colors";
 import { SITE } from "../site";
+import Film from "./Film";
 import Screen from "./Screen";
 import WhatsApp from "./WhatsApp";
 import { Heading } from "./Motion";
@@ -192,12 +193,13 @@ export default class Books extends Component {
                 teachers mark attendance and enter marks, and parents see it all and pay from their
                 phone.
               </p>
-              <p className="hero-actions">
+              <div className="hero-actions">
                 <WhatsApp>Book a demo</WhatsApp>
+                <Film />
                 <a className="link" href="#price">
                   Get a price for your school
                 </a>
-              </p>
+              </div>
             </div>
           </div>
           <div className="shelf">{BOOKS.map((book) => this.renderBook(book))}</div>

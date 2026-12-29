@@ -1,5 +1,6 @@
 import { Component } from "react";
 import { PHONE, SITE } from "../site";
+import Film from "./Film";
 import { Heading, Seen } from "./Motion";
 import WhatsApp, { DEMO_MESSAGE } from "./WhatsApp";
 
@@ -15,6 +16,7 @@ export default class Demo extends Component {
               We show you the office, teacher and parent logins and answer your questions. You don’t
               need to prepare anything.
             </p>
+            <Film />
             <p className="demo-mail">
               Prefer email? Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </p>

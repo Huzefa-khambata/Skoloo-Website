@@ -130,6 +130,87 @@ a {
   text-underline-offset: 4px;
 }
 
+/* ---------- the film, over the page ---------- */
+
+.film-button {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.demo .film-button {
+  margin-top: 22px;
+}
+
+.film-button svg {
+  width: 12px;
+  margin-top: -2px;
+  fill: currentcolor;
+}
+
+html:has(.film[open]) {
+  overflow: hidden;
+}
+
+.film {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+
+.film::backdrop {
+  background: rgb(28 23 22 / 88%);
+}
+
+/* as large as fits, with room for the close button above */
+.film video {
+  display: block;
+  border-radius: 14px;
+  background: #000;
+}
+
+.film .is-wide {
+  width: min(94vw, (100dvh - 130px) * 16 / 9, 1500px);
+  aspect-ratio: 16 / 9;
+}
+
+.film .is-tall {
+  width: min(94vw, (100dvh - 130px) * 9 / 16);
+  aspect-ratio: 9 / 16;
+}
+
+.film-close {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.film-close::before,
+.film-close::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 14px;
+  width: 18px;
+  height: 2.5px;
+  background: var(--deep);
+  rotate: 45deg;
+}
+
+.film-close::after {
+  rotate: -45deg;
+}
+
 /* ---------- header ---------- */
 
 .top {
@@ -215,6 +296,7 @@ a {
 }
 
 .hero-actions {
+  font-size: 1.12rem;
   display: flex;
   flex: none;
   gap: 14px 22px;
@@ -866,6 +948,17 @@ a {
     align-content: stretch;
     padding-top: 0;
     font-size: 1.1rem;
+  }
+}
+
+/* too narrow for the text and three buttons side by side */
+@media (max-width: 1240px) {
+  .hero-text > div {
+    display: block;
+  }
+
+  .hero-actions {
+    margin-top: 14px;
   }
 }
 
